@@ -59,6 +59,18 @@ nav.main + .header-actions{margin-left:0}
 @media(max-width:960px){nav.main{display:none}.phone-link{display:none}}
 @media(max-width:480px){.header-actions .btn{padding:10px 16px;font-size:.9rem}.logo{font-size:1.12rem}}
 
+/* mobile link row: replaces the hidden desktop nav on small screens */
+.mobile-links{display:none}
+@media(max-width:960px){
+  .mobile-links{display:flex;align-items:center;justify-content:center;gap:4px;border-top:1px solid rgba(255,255,255,.14);padding:2px 12px 6px}
+  .mobile-links a{text-decoration:none;font-weight:700;font-size:.95rem;color:#d7e9f8;padding:11px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;transition:color .22s ease,background-color .22s ease}
+  .mobile-links a:hover,.mobile-links a:focus-visible{color:#fff;background:rgba(56,189,248,.16)}
+  .mobile-links a:active{color:#fff;background:rgba(56,189,248,.28)}
+  .mobile-links .sep{color:rgba(159,198,232,.7);font-weight:700;user-select:none}
+  /* anchor jumps clear the sticky header + link row */
+  section[id]{scroll-margin-top:132px}
+}
+
 /* hero */
 .hero{position:relative;overflow:hidden;color:#fff;background:
   radial-gradient(900px 520px at 88% -10%,rgba(255,122,26,.32),transparent 60%),
@@ -442,6 +454,11 @@ html.reveal-off .reveal-in{opacity:1!important;transform:none!important;animatio
       <a class="btn btn-orange btn-sm btn-pulse" href="#book">Book a repair</a>
     </div>
   </div>
+  <nav class="mobile-links" aria-label="Sections">
+    <a href="#services">Services</a><span class="sep" aria-hidden="true">·</span>
+    <a href="#pricing">Prices</a><span class="sep" aria-hidden="true">·</span>
+    <a href="#book">Book a repair</a>
+  </nav>
 </header>
 
 <main id="top">
